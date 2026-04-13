@@ -1,0 +1,64 @@
+import sys
+
+def main_menu():
+    print("\n--- Inventory Management System ---")
+    print("1. Add New Item")
+    print("2. Update Existing Item")
+    print("3. Display All Items")
+    print("4. Exit")
+    return input("Choose an option (1-4): ")
+
+def inventory_app():
+    inventory = {}
+
+    while True:
+        choice = main_menu()
+
+        if choice == '1':
+            name = input("Enter item name: ").strip().capitalize()
+            if name in inventory:
+                print(f"'{name}' already exists. Use the update option instead.")
+            else:
+                try:
+                    qty = int(input("Enter quantity: "))
+                    price = float(input("Enter price: "))
+                    inventory[name] = {'quantity': qty, 'price': price}
+                    print(f"Item '{name}' added successfully.")
+                except ValueError:
+                    print("Invalid input! Please enter numbers for quantity and price.")
+
+        elif choice == '2':
+            name = input("Enter item name to update: ").strip().capitalize()
+            if name in inventory:
+                print(f"Current stock: {inventory[name]['quantity']}, Price: ${inventory[name]['price']}")
+                try:
+                    new_qty = int(input("Enter new quantity: "))
+                    new_price = float(input("Enter new price: "))
+                    inventory[name]['quantity'] = new_qty
+                    inventory[name]['price'] = new_price
+                    print("Update successful.")
+                except ValueError:
+                    print("Update failed. Invalid numbers provided.")
+            else:
+                print("Item not found in inventory.")
+
+        elif choice == '3':
+            if not inventory:
+                print("\nYour inventory is currently empty.")
+            else:
+                print("\n--- Current Stock Levels ---")
+                print(f"{'Item Name':<15} | {'Quantity':<10} | {'Price':<10} | {'Total Value':<10}")
+                print("-" * 55)
+                for name, details in inventory.items():
+                    total = details['quantity'] * details['price']
+                    print(f"{name:<15} | {details['quantity']:<10} | ${details['price']:<9.2f} | ${total:<9.2f}")
+
+        elif choice == '4':
+            print("Exiting system. Goodbye!")
+            sys.exit()
+
+        else:
+            print("Invalid selection. Please try again.")
+
+if __name__ == "__main__":
+    inventory_app()
